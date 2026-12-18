@@ -9,7 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('experimento_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (_) {}
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,11 +32,12 @@
     <section class="hero-card" aria-label="Apresentação do estudo">
       <div class="header-grid">
         <div class="hero-copy">
-          <div class="brand-lockup">
+          <div class="brand-bar">
             <picture>
               <source srcset="assets/logo-uerj-esdi.webp" type="image/webp">
               <img class="inst-logo" src="assets/logo-uerj-esdi.png" alt="UERJ — ESDI (Escola Superior de Desenho Industrial)" height="44">
             </picture>
+            <button type="button" id="theme-toggle" class="theme-toggle js-only-inline" aria-label="Alternar tema de cor"></button>
           </div>
           <h1 class="site-title">Ícones em visualização de dados e letramento estatístico</h1>
           <p class="site-lead">
@@ -262,6 +269,7 @@
     </footer>
   </div>
 
+  <script src="theme.js"></script>
   <script src="config.js"></script>
   <script src="lib/scheduling-core.js"></script>
   <script src="app.js"></script>
