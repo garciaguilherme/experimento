@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Agendamento — Experimento de Doutorado (ESDI/UERJ &amp; ENCE/IBGE)</title>
+  <meta name="description" content="Agende sua participação presencial no estudo sobre ícones em visualização de dados e letramento estatístico.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="fluid-bg" aria-hidden="true">
+    <span class="fluid-blob fluid-blob--1"></span>
+    <span class="fluid-blob fluid-blob--2"></span>
+    <span class="fluid-blob fluid-blob--3"></span>
+    <span class="fluid-blob fluid-blob--4"></span>
+  </div>
+
+  <a class="skip-link" href="#agendamento">Pular para o agendamento</a>
+
+  <div class="page-shell">
+    <section class="hero-card" aria-label="Apresentação do estudo">
+      <div class="header-grid">
+        <div class="hero-copy">
+          <div class="brand-lockup">
+            <picture>
+              <source srcset="assets/logo-uerj-esdi.webp" type="image/webp">
+              <img class="inst-logo" src="assets/logo-uerj-esdi.png" alt="UERJ — ESDI (Escola Superior de Desenho Industrial)" height="44">
+            </picture>
+          </div>
+          <h1 class="site-title">Ícones em visualização de dados e letramento estatístico</h1>
+          <p class="site-lead">
+            Participe de um encontro presencial rápido (cerca de 20 minutos) em notebook.
+            Você observará gráficos do IBGE e responderá a perguntas curtas — sem gravação de rosto ou voz e com sigilo absoluto das respostas.
+          </p>
+          <p class="hero-links">
+            <a class="tcle-inline-link" href="tcle.html">Ler o Termo de Consentimento (TCLE)</a>
+            <a class="tcle-inline-link" href="docs/parecer-cep-8899785.pdf" target="_blank" rel="noopener">Parecer do CEP/UERJ nº 8.899.785 (PDF)</a>
+          </p>
+        </div>
+      </div>
+
+      <ul class="meta-list" aria-label="Informações essenciais do estudo">
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span><strong>Duração:</strong> <span class="tabular">~20 min</span></span>
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+          <span><strong>Formato:</strong> Presencial, individual, em notebook do pesquisador</span>
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span><strong>Público:</strong> Graduação e pós (ESDI/UERJ e ENCE/IBGE)</span>
+        </li>
+      </ul>
+    </section>
+
+    <noscript>
+      <div class="noscript-box">
+        <h2>Agendamento sem JavaScript</h2>
+        <p>
+          O seletor interativo de horários precisa de JavaScript ativado. Você pode agendar diretamente enviando um e-mail com sua instituição, local preferido e sugestões de dia/horário:
+        </p>
+        <p>
+          <a class="btn-primary" href="mailto:guilherme.garcia@ibge.gov.br?subject=Agendamento%20-%20Experimento%20Doutorado&body=Ol%C3%A1%20Guilherme%2C%0A%0AGostaria%20de%20participar%20do%20experimento.%0AInstitui%C3%A7%C3%A3o%20(ESDI%20ou%20ENCE)%3A%20%0ALocal%20preferido%3A%20%0ADias%20e%20hor%C3%A1rios%20dispon%C3%ADveis%3A%20">
+            Agendar por e-mail
+          </a>
+        </p>
+      </div>
+    </noscript>
+
+    <main id="agendamento" class="js-only">
+      <div id="demo-banner" class="demo-banner hidden" role="status">
+        <strong>Modo demonstração:</strong> exibindo agenda simulada localmente até conectar a URL do Google Apps Script.
+      </div>
+
+      <div id="global-feedback" role="alert" aria-live="polite" class="hidden"></div>
+
+      <!-- Tela de Cancelamento (?cancel=...) -->
+      <section id="cancel-view" class="step-section card-section hidden" aria-labelledby="cancel-heading">
+        <div class="step-header">
+          <h2 id="cancel-heading" class="step-title">Cancelar marcação provisória</h2>
+        </div>
+        <p class="step-hint">
+          Se você não puder comparecer no horário reservado, confirme abaixo para liberar o horário na agenda. Você poderá escolher outro horário em seguida.
+        </p>
+        <div id="cancel-status" role="status" aria-live="polite"></div>
+        <div class="actions-row" id="cancel-actions">
+          <button type="button" id="confirm-cancel-btn" class="btn-danger">Confirmar cancelamento</button>
+          <a href="index.html" class="btn-secondary">Voltar para a página inicial</a>
+        </div>
+      </section>
+
+      <!-- Formulário Principal -->
+      <form id="booking-form" novalidate>
+        <!-- Passo 01 -->
+        <section class="step-section card-section" aria-labelledby="step-01-title">
+          <div class="step-header">
+            <h2 id="step-01-title" class="step-title">Instituição e local</h2>
+          </div>
+
+          <fieldset>
+            <legend>De qual instituição você é? <span class="field-required">(obrigatório)</span></legend>
+            <div class="choice-grid choice-grid--2">
+              <label class="choice-card">
+                <input type="radio" name="institution" value="esdi" required>
+                <span class="choice-title">ESDI / UERJ</span>
+                <span class="choice-sub">Escola Superior de Desenho Industrial (graduação ou pós)</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="institution" value="ence" required>
+                <span class="choice-title">ENCE / IBGE</span>
+                <span class="choice-sub">Escola Nacional de Ciências Estatísticas (graduação ou pós)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Onde você prefere realizar o encontro? <span class="field-required">(obrigatório)</span></legend>
+            <div class="choice-grid choice-grid--3">
+              <label class="choice-card">
+                <input type="radio" name="location" value="campus_esdi" required>
+                <span class="choice-title">Campus ESDI (UERJ)</span>
+                <span class="choice-sub">Rua do Passeio, 80 — Lapa</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="location" value="campus_ence" required>
+                <span class="choice-title">Campus ENCE (IBGE)</span>
+                <span class="choice-sub">Rua André Cavalcanti, 106 — Bairro de Fátima</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="location" value="outro" required>
+                <span class="choice-title">Outro local a combinar</span>
+                <span class="choice-sub">Sugerir outro ponto de encontro no Rio</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div id="other-location-group" class="field-group hidden">
+            <label class="field-label" for="other-location">
+              Qual local você sugere? <span class="field-required">(obrigatório)</span>
+            </label>
+            <input
+              class="field-input"
+              type="text"
+              id="other-location"
+              name="otherLocation"
+              placeholder="Ex.: Cafeteria, local de trabalho, livraria..."
+              maxlength="140"
+            >
+          </div>
+        </section>
+
+        <!-- Passo 02 -->
+        <section class="step-section card-section" aria-labelledby="step-02-title">
+          <div class="step-header">
+            <h2 id="step-02-title" class="step-title">Quando você pode participar</h2>
+          </div>
+          <p class="step-hint tabular">
+            Horários sincronizados em tempo real com a agenda do pesquisador (fuso de Brasília — BRT). Dias marcados como <strong>Plantão</strong> indicam presença dedicada no campus.
+          </p>
+
+          <p id="plantao-legend" class="plantao-legend hidden">
+            Datas marcadas como <strong>Plantão</strong> indicam presença dedicada no campus.
+          </p>
+
+          <div id="dates-loading" class="alert-box">Carregando horários disponíveis...</div>
+
+          <div id="date-picker-area" class="hidden">
+            <p class="field-label">Escolha o dia</p>
+            <div id="date-strip" class="date-strip" role="group" aria-label="Datas disponíveis"></div>
+
+            <p class="field-label" id="slots-heading">Escolha o horário</p>
+            <div id="slots-grid" class="slots-grid" role="group" aria-labelledby="slots-heading"></div>
+          </div>
+        </section>
+
+        <!-- Passo 03 -->
+        <section class="step-section card-section" aria-labelledby="step-03-title">
+          <div class="step-header">
+            <h2 id="step-03-title" class="step-title">Seus dados para contato</h2>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="participant-name">
+              Nome <span class="field-required">(obrigatório)</span>
+            </label>
+            <input class="field-input" type="text" id="participant-name" name="name" autocomplete="name" required>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="participant-email">
+              E-mail <span class="field-required">(obrigatório)</span>
+            </label>
+            <input class="field-input" type="email" id="participant-email" name="email" autocomplete="email" required>
+            <p class="field-help">Usado apenas para agendamento (envio do convite .ics e link de cancelamento). Não será vinculado às respostas da pesquisa e será excluído após o levantamento.</p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="participant-phone">WhatsApp ou telefone (opcional)</label>
+            <input class="field-input tabular" type="tel" id="participant-phone" name="phone" autocomplete="tel" placeholder="(21) 99999-9999">
+            <p class="field-help">Facilita combinar a sala ou ponto de encontro no dia.</p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="participant-notes">Observações (opcional)</label>
+            <textarea class="field-textarea" id="participant-notes" name="notes" placeholder="Ex.: disponibilidade de sala, restrição de horário logo após..."></textarea>
+          </div>
+
+          <div class="consent-box">
+            <input type="checkbox" id="consent-check" name="consent" required>
+            <label for="consent-check">
+              Tenho 18 anos ou mais e concordo com o uso destes dados apenas para organizar este agendamento. Minhas respostas no experimento serão totalmente anônimas e separadas do meu contato.
+            </label>
+          </div>
+
+          <p class="tcle-note">
+            <a class="tcle-inline-link" href="tcle.html" target="_blank" rel="noopener">Ler o termo de consentimento do experimento</a>.
+            Responder a este formulário não significa o aceite do termo e você pode desistir de participar a qualquer momento.
+          </p>
+
+          <div id="form-errors" class="alert-box alert-box--error hidden" role="alert" aria-live="polite"></div>
+
+          <button type="submit" id="submit-btn" class="btn-primary">Solicitar agendamento</button>
+          <p class="field-help">
+            O horário fica reservado provisoriamente na agenda e eu entrarei em contato com você para confirmar a sala ou os detalhes do encontro.
+          </p>
+        </section>
+      </form>
+
+      <!-- Passo 04: Confirmação -->
+      <section id="confirmation-view" class="step-section card-section hidden" aria-labelledby="confirm-title">
+        <div class="step-header">
+          <h2 id="confirm-title" class="step-title">Marcação provisória registrada</h2>
+        </div>
+
+        <div class="alert-box alert-box--provisional" role="status">
+          <strong>Importante:</strong> seu horário já está reservado na agenda para evitar conflitos, mas esta é uma <strong>marcação provisória</strong>. Entrarei em contato pelo seu e-mail (ou WhatsApp, se informado) para acertar a sala ou o ponto de encontro.
+        </div>
+
+        <div id="confirmation-summary" class="summary-list tabular"></div>
+
+        <div class="actions-row">
+          <button type="button" id="download-ics-btn" class="btn-primary">Baixar convite (.ics)</button>
+          <a id="gcal-link-btn" class="btn-secondary" href="#" target="_blank" rel="noopener">Adicionar ao Google Calendar</a>
+          <a class="btn-secondary" href="tcle.html" target="_blank" rel="noopener">Ler o TCLE</a>
+          <button type="button" id="new-booking-btn" class="btn-secondary">Fazer outro agendamento</button>
+        </div>
+
+        <p id="demo-cancel-hint" class="field-help hidden"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Pesquisador responsável: Guilherme da Costa Garcia · <a href="mailto:guilherme.garcia@ibge.gov.br">guilherme.garcia@ibge.gov.br</a></span>
+      <span><a class="eyebrow-link" href="docs/parecer-cep-8899785.pdf" target="_blank" rel="noopener">CEP / UERJ — Parecer nº 8.899.785 (PDF)</a></span>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="lib/scheduling-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

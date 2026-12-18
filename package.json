@@ -1,0 +1,15 @@
+{
+  "name": "site-agendamento-experimento",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site de agendamento presencial para o experimento de doutorado (ESDI/UERJ e ENCE/IBGE)",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "generate-qr": "node scripts/generate-qrcodes.mjs",
+    "preview": "node scripts/dev-server.mjs"
+  },
+  "devDependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
