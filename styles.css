@@ -22,7 +22,6 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
 }
 
 :root[data-theme='light'] {
@@ -112,6 +111,7 @@ body {
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.65;
+  font-variant-numeric: lining-nums tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -566,7 +566,7 @@ legend {
 
 .field-required {
   color: var(--accent);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.8rem;
 }
 
@@ -646,7 +646,7 @@ legend {
 }
 
 .date-btn-day {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -659,7 +659,7 @@ legend {
 
 .date-btn-tag {
   margin-top: 0.2rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 600;
   color: var(--plantao);
@@ -685,7 +685,7 @@ legend {
   backdrop-filter: blur(10px);
   color: var(--ink);
   cursor: pointer;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 600;
   transition: background-color 0.12s ease;
@@ -863,7 +863,7 @@ legend {
 }
 
 .summary-key {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.78rem;
   text-transform: uppercase;
   color: var(--ink-muted);
